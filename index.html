@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Farsi Vocabulary Challenge - Chapter 25_Lesson 1</title>
+<style>
+  body {
+    font-family: "Times New Roman", serif;
+    max-width: 700px;
+    margin: 20px auto;
+    padding: 10px;
+  }
+  h1, h2, #vocab-word, #context-section {
+    text-align: center;
+  }
+  h1 {
+    font-weight: bold;
+    font-size: 1.9rem;
+    margin-bottom: 0;
+  }
+  h2 {
+    font-weight: normal;
+    font-size: 1.2rem;
+    margin-top: 0;
+    margin-bottom: 20px;
+  }
+  #vocab-word {
+    font-size: 1.65rem; /* slightly smaller than before but larger than before-reduced */
+    font-weight: bold;
+    margin-bottom: 20px;
+  }
+  #answers {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 15px;
+  }
+  .answer-box {
+    color: white;
+    font-family: "Times New Roman", serif;
+    font-size: 1.4rem;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    position: relative;
+    user-select: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    box-shadow: 0 6px 10px rgba(0,0,0,0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .answer-box:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 12px rgba(0,0,0,0.35);
+  }
+  .answer-box:active {
+    transform: translateY(2px);
+    box-shadow: 0 3px 5px rgba(0,0,0,0.25) inset;
+  }
+  .color-blue { background-color: #2196f3; }
+  .color-orange { background-color: #ff9800; }
+  .color-purple { background-color: #9c27b0; }
+  .answer-box .feedback { margin-left: 15px; font-size: 1.5rem; }
+  #context-section {
+    margin-top: 10px;
+    margin-bottom: 20px;
+  }
+  #reveal-btn {
+    display: inline-block;
+    margin-bottom: 8px;
+    padding: 7px 15px;
+    font-size: 1rem;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s ease;
+  }
+  #reveal-btn.active {
+    background-color: #4caf50;
+    box-shadow: 0 0 15px #4caf50;
+  }
+  #reveal-indicator {
+    display: none;
+    text-align: center; /* center both arrow and text */
+    animation: bounce 1s infinite;
+    margin-top: 5px;
+  }
+  #reveal-arrow {
+    display: block;
+    font-size: 1.5rem;  /* bigger arrow */
+    margin-bottom: 2px;
+  }
+  #reveal-text {
+    display: block;
+    font-size: 1.2rem;
+    color: brown;       /* font color brown */
+    font-weight: bold;  /* bold text */
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  #farsi-context {
+    filter: blur(6px);
+    font-size: 1.4rem;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    user-select: none;
+    min-height: 55px;
+    margin: 0 auto;
+    max-width: 600px;
+  }
+  #farsi-context.context-clear { filter: none; user-select: text; }
+  #english-context {
+    margin-top: 10px;
+    font-style: italic;
+    color: #555;
+    min-height: 30px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 1.1rem;
+  }
+  audio { width: 100%; margin-top: 10px; outline: none; }
+  #navigation { display: flex; justify-content: space-between; align-items: center; }
+  button {
+    font-family: "Times New Roman", serif;
+    font-size: 1rem;
+    padding: 10px 18px;
+    cursor: pointer;
+    background-color: #2196f3;
+    border: none;
+    border-radius: 6px;
+    color: white;
+  }
+  button:disabled { background-color: #90caf9; cursor: not-allowed; }
+  #progress-text { font-size: 1rem; }
+  @media (max-width: 480px) {
+    body { margin: 10px; }
+    .answer-box { font-size: 1rem; padding: 8px 15px; }
+  }
+  #audio-mc-section {
+    display: none;
+    text-align: center;
+    margin-top: 25px;
+  }
+  #audio-mc-section p {
+    font-weight: bold;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+  }
+  #audio-mc-section .answer-box {
+    font-size: 1.3rem;
+    margin: 12px auto;
+    max-width: 650px;
+    padding: 10px 20px;
+    border: none;
+    box-shadow: 0 6px 10px rgba(0,0,0,0.3);
+  }
+  #audio-mc-section .answer-box .feedback {
+    font-size: 1.6rem;
+    margin-left: 15px;
+  }
+</style>
+</head>
+<body>
+
+<h1>Farsi Vocabulary Challenge</h1>
+<h2>Chapter 25_Lesson 1</h2>
+
+<div id="vocab-word">Loading...</div>
+<div id="answers"></div>
+
+<div id="context-section">
+  <button id="reveal-btn">Reveal Context</button>
+  <div id="reveal-indicator">
+    <span id="reveal-arrow">⬆️</span>
+    <span id="reveal-text">Now you can click Reveal Context! 🎉</span>
+  </div>
+  <div id="farsi-context">...</div>
+  <div id="english-context"></div>
+  <audio id="audio-player" controls preload="none">
+    <source src="" type="audio/wav" />
+    Your browser does not support the audio element.
+  </audio>
+</div>
+
+<div id="audio-mc-section"></div>
+
+<div id="navigation">
+  <button id="back-btn">Back</button>
+  <div id="progress-text"></div>
+  <button id="next-btn">Next</button>
+</div>
+
+<script>
+const vocabData = [
+  {
+    word: "اِستِقرار",
+    correct: "deployment",
+    distractors: ["resignation", "perseverance"],
+    farsiContext: "اِستِقرار نیروهای حافظ صلح در مرز بین دو کشور اسراییل و فلسطین ‌اقدامی ضروری برای جلوگیری از تشدید درگیری‌ها و بحران انسانی محسوب می شود",
+    englishContext: "The deployment of peacekeeping forces on the border between Israel and Palestine is considered a necessary measure to prevent escalation of clashes and a humanitarian crisis",
+    audio: "01.wav",
+    multipleChoice: [
+      {
+        question: "Why is the deployment of peacekeeping forces necessary?",
+        options: [
+          { answer: "To support military operations", correct: false },
+          { answer: "To prevent escalation and humanitarian crisis", correct: true },
+          { answer: "To enforce border regulations", correct: false }
+        ]
+      }
+    ]
+  },
+  {
+    word: "اَنبارِ مُهِمّات",
+    correct: "ammunition depot",
+    distractors: ["important storage", "storage room"],
+    farsiContext: "انفجار در اَنبارِ مُهِمّات سپاه پاسداران واقع در جنوب شهر تهران که باعث کشته شدن افراد غیر نظامی شده است، موجب ترس و وحشت گسترده درمیان اهالی این منطقه شده است",
+    englishContext: "An explosion at the munitions depot of the IRGC in southern Tehran, which caused civilian casualties, has caused widespread fear and panic among the residents of this area",
+    audio: "02.wav",
+    multipleChoice: [
+      {
+        question: "What was the outcome of the explosion at the munitions depot?",
+        options: [
+          { answer: "It caused civilian casualties and widespread fear", correct: true },
+          { answer: "It strengthened local security forces", correct: false },
+          { answer: "It had no impact on the residents", correct: false }
+        ]
+      }
+    ]
+  },
+  {
+    word: "بَرعُهدِه گِرِفتَن",
+    correct: "to undertake",
+    distractors: ["to take risk", "to accept mistakes"],
+    farsiContext: "هر چند دولت جدید قصد دارد اصلاحات گسترده‌ای را در بخش آموزش و بهداشت بَرعُهدِه بگیرد، ولی وجود منابع مالی محدود، اجرای آن را با چالش روبرو خواهد کرد",
+    englishContext: "Although the new government intends to implement extensive reforms in the education and healthcare sectors, the limited financial resources will pose challenges to their execution",
+    audio: "03.wav",
+    multipleChoice: [
+      {
+        question: "What might hinder the government's plan?",
+        options: [
+          { answer: "Lack of skilled personnel", correct: false },
+          { answer: "Limited financial resources", correct: true },
+          { answer: "Lack of national determination", correct: false }
+        ]
+      }
+    ]
+  },
+  {
+    word: "بُمباران کردن",
+    correct: "to bomb",
+    distractors: ["to attack", "to get bombarded"],
+    farsiContext: "در جریان جنگ دوازده روزه اسراییل و ایران، ارتش اسراییل تصمیم گرفت تنها زیرساخت‌های استراتژیک را بُمباران کند تا تلفات غیرنظامیان به حداقل برسد",
+    englishContext: "During the twelve-day war between Israel and Iran, the Israeli army decided to bomb only strategic infrastructures to minimize civilian casualties",
+    audio: "04.wav",
+    multipleChoice: [
+      {
+        question: "What approach did the Israeli army take during the conflict?",
+        options: [
+          { answer: "Attacked the country indiscriminately", correct: false },
+          { answer: "Targeted civilian areas", correct: false },
+          { answer: "Bombed only strategic infrastructures", correct: true }
+        ]
+      }
+    ]
+  },
+  {
+    word: "بِه بار آوَردَن",
+    correct: "to cause",
+    distractors: ["to burden", "to trigger"],
+    farsiContext: "انتظار می رود خشکسالی های طولانی‌مدت، مشکلات اقتصادی جدی‌ را برای مناطق کشاورزی جنوب کشور به بار آورد و به محصولات کشاورزی این مناطق خسارات جبران ناپذیری وارد کند",
+    englishContext: "Prolonged droughts is expected to create serious economic problems for the agricultural regions of the south and cause irreparable damage to crops in these areas",
+    audio: "05.wav",
+    multipleChoice: [
+      {
+        question: "What is the likely outcome of the prolonged drought?",
+        options: [
+          { answer: "Enhanced agricultural productivity", correct: false },
+          { answer: "Serious national economic problems and crop damage", correct: true },
+          { answer: "Negligible impact on agriculture", correct: false }
+        ]
+      }
+    ]
+  },
+  {
+    word: "تَسلیحات",
+    correct: "armaments",
+    distractors: ["amenities", "facilitating"],
+    farsiContext: "در نشست بین‌المللی که با حضور سران کشورهای دنیا برگزار شد بر ضرورت محدود کردن  فروش تَسلیحات نظامی برای جلوگیری از ادامه جنگ در مناطق ناپایدار تاًکید شد",
+    englishContext: "At the international summit attended by world leaders, the necessity of restricting the sale of military weapons to prevent the continuation of war in unstable regions was emphasized",
+    audio: "06.wav",
+    multipleChoice: [
+      {
+        question: "What did world leaders emphasize regarding armaments?",
+        options: [
+          { answer: "To restrict military weapon sell", correct: true },
+          { answer: "To restrict production of weapons", correct: false },
+          { answer: "To ignore conflicts in unstable regions", correct: false }
+        ]
+      }
+    ]
+  },
+  {
+    word: "جَنگ‌افزار",
+    correct: "weaponry",
+    distractors: ["war zone", "warfare"],
+    farsiContext: "جَنگ‌افزارهای مدرن، از جمله پهپادها و موشک‌های هدایت‌شونده، ماهیت جنگ‌های امروزی را به‌ طور چشمگیری تغییر داده‌اند",
+    englishContext: "Modern weapons, including drones and guided missiles, have significantly changed the nature of contemporary warfare",
+    audio: "07.wav",
+    multipleChoice: [
+      {
+        question: "What has been the role of modern weaponry?",
+        options: [
+          { answer: "Made wars less dangerous", correct: false },
+          { answer: "Changed modern warfare significantly", correct: true },
+          { answer: "Slightly changed the strategies in combat", correct: false }
+        ]
+      }
+    ]
+  },
+  {
+    word: "جَنگَنده",
+    correct: "warplane",
+    distractors: ["drone", "bomber"],
+    farsiContext: "جَنگَنده های پیشرفته کشورمان مأموریت‌های شناسایی را در عمق خاک دشمن انجام دادند و بدون آنکه توسط رادار شناسایی شوند با سلامت به پایگاه های خود بازگشتند",
+    englishContext: "Our country’s advanced fighter jets conducted reconnaissance missions deep in enemy territory and returned safely to their bases without being detected by radar",
+    audio: "08.wav",
+    multipleChoice: [
+      {
+        question: "What did the advanced fighter jets do?",
+        options: [
+          { answer: "Conducted reconnaissance and returned safely", correct: true },
+          { answer: "Engaged in a ground attack on the enemy territory", correct: false },
+          { answer: "Patrolled friendly airspace without entering enemy territory", correct: false }
+        ]
+      }
+    ]
+  },
+  {
+    word: "خاک",
+    correct: "territory",
+    distractors: ["gardening soil", "dust"],
+    farsiContext: "دفاع از خاک و مرزهای کشور در برابر تجاوز دشمنان، همواره اولویت اصلی نیروهای مسلح و مسئولیت‌ نهادهای نظامی و امنیتی کشور بوده است",
+    englishContext: "Defending the country’s land and borders against enemy aggression has always been a primary priority for the armed forces and a responsibility of the country’s military and security institutions",
+    audio: "09.wav",
+    multipleChoice: [
+      {
+        question: "According to the audio, what is considered a primary priority?",
+        options: [
+          { answer: "Protecting international borders", correct: false },
+          { answer: "Maintaining security within the country", correct: false },
+          { answer: "Defending the country’s territory and borders", correct: true }
+        ]
+      }
+    ]
+  },
+  {
+    word: "دَر چیزی دَست داشتَن",
+    correct: "to be involved in sth",
+    distractors: ["to manipulate", "to have access to"],
+    farsiContext: "در تحقیقات انجام شده توسط نهادهای امنیتی کشور مشخص شد که چند مقام عالی‌رتبه کشور در قاچاق غیرقانونی سلاح دست داشته‌اند",
+    englishContext: "Investigations by the country’s security agencies revealed that several high-ranking officials were involved in illegal arms trafficking",
+    audio: "10.wav",
+    multipleChoice: [
+      {
+        question: "Who was involved in illegal arms trafficking?",
+        options: [
+          { answer: "Several high-ranking officials", correct: true },
+          { answer: "Ordinary citizens", correct: false },
+          { answer: "Foreign diplomats", correct: false }
+        ]
+      }
+    ]
+  },
+  {
+    word: "تدافعی / دِفاعی",
+    correct: "defensive",
+    distractors: ["offensive", "defense attorney"],
+    farsiContext: "نیروهای مسلح‌ ایران بعد از جنگ ۱۲ روزه با اسراییل، تجهیزات تدافعی خود را تقویت کرده و در صورت حمله مجدد اسراییل آنها را به سرعت فعال خواهند کرد",
+    englishContext: "After the 12-day war with Israel, Iran’s armed forces strengthened their defensive equipment, which will be quickly activated in the event of another Israeli attack",
+    audio: "11.wav",
+    multipleChoice: [
+      {
+        question: "What did Iran's armed forces do after the war?",
+        options: [
+          { answer: "Strengthened defensive equipment", correct: true },
+          { answer: "Enhanced offensive capabilities", correct: false },
+          { answer: "Increased general military readiness", correct: false }
+        ]
+      }
+    ]
+  },
+  {
+    word: "سازمان دیدبان حقوق بشر",
+    correct: "Human Rights Watch",
+    distractors: ["Amnesty International", "UN Peace Corps"],
+    farsiContext: "سازمان دیده بان حقوق بشر در گزارش سالانه خود از ادامه ی تبعیض علیه اقلیتهای قومی و مذهبی به ویژه بهاییان در ایران ابراز نگرانی کرد",
+    englishContext: "Human Rights Watch expressed concern in its annual report about the ongoing discrimination against ethnic and religious minorities, particularly Baha’is, in Iran",
+    audio: "12.wav",
+    multipleChoice: [
+      {
+        question: "What concern did Human Rights Watch express?",
+        options: [
+          { answer: "Violation of women's rights", correct: false },
+          { answer: "Discrimination against minorities", correct: true },
+          { answer: "Restrictions on freedom of speech", correct: false }
+        ]
+      }
+    ]
+  },
+  {
+    word: "شامگاه",
+    correct: "evening",
+    distractors: ["morning", "afternoon"],
+    farsiContext: "نامزد حزب جمهوری‌خواه، درپی اعلام پیروزی در انتخابات ریاست‌جمهوری آمریکا در شامگاه روز دوشنبه با حضور در میان هوادارانش سخنرانی کرد",
+    englishContext: "Following the announcement of his victory in the U.S. presidential election on Monday evening, the Republican candidate addressed his supporters",
+    audio: "13.wav",
+    multipleChoice: [
+      {
+        question: "Under what circumstance did the candidate speak to his supporters?",
+        options: [
+          { answer: "During a campaign rally", correct: false },
+          { answer: "While attending a press conference", correct: false },
+          { answer: "Following his election victory", correct: true }
+        ]
+      }
+    ]
+  },
+  {
+    word: "شِباهَت / شَباهَت",
+    correct: "similarity",
+    distractors: ["difference", "likewise"],
+    farsiContext: "دانشمندان متوجه شدند که اگرچه گونه‌های مختلف جانوری در زیستگاه‌های متفاوت زندگی می‌کنند، امّا شباهت‌های ژنتیکی قابل‌توجهی میان آن‌ها وجود دارد",
+    englishContext: "Scientists observed that although different animal species live in different habitats, significant genetic similarities exist among them",
+    audio: "14.wav",
+    multipleChoice: [
+      {
+        question: "What aspect did scientists find noteworthy among different animal species?",
+        options: [
+          { answer: "Significant genetic similarities", correct: true },
+          { answer: "Complete genetic differences", correct: false },
+          { answer: "Identical living conditions", correct: false }
+        ]
+      }
+    ]
+  },
+  {
+    word: "قَطعنامه",
+    correct: "resolution",
+    distractors: ["law", "agreement"],
+    farsiContext: "شورای امنیت سازمان ملل در پی شدت گرفتن جنگ بین این دو کشور و کشته شدن شمار زیادی از غیر نظامیان، قطعنامه‌ای را تصویب کرد که خواستار آتش‌بس فوری میان طرف‌های درگیر شد",
+    englishContext: "The UN Security Council, in response to the intensification of the war between these two countries and the death of numerous civilians, passed a resolution calling for an immediate ceasefire between the parties involved",
+    audio: "15.wav",
+    multipleChoice: [
+      {
+        question: "What did the UN Security Council call for?",
+        options: [
+          { answer: "New military operations", correct: false },
+          { answer: "Immediate ceasefire", correct: true },
+          { answer: "Economic sanctions", correct: false }
+        ]
+      }
+    ]
+  },
+  {
+    word: "مُتَّحِد",
+    correct: "ally",
+    distractors: ["partner", "opponent"],
+    farsiContext: "در نشست اخیری که با حضور کشورهای متحد برگزار شد، اعضای شرکت کننده  توافق کردند که در صورت حمله به هر یک از آنها، اقدام به دفاع و حمایت از یکدیگر کنند",
+    englishContext: "At the recent meeting attended by allied countries, the participants agreed that in the event of an attack on any one of them, they would take action to defend and support each other",
+    audio: "16.wav",
+    multipleChoice: [
+      {
+        question: "What did allied countries agree to do?",
+        options: [
+          { answer: "Defend and support each other if attacked", correct: true },
+          { answer: "To hold meeting to evaluate options", correct: false },
+          { answer: "Take offensive measures against the hostile country", correct: false }
+        ]
+      }
+    ]
+  },
+  {
+    word: "تهمت زدن",
+    correct: "to accuse",
+    distractors: ["to blame", "to suspect"],
+    farsiContext: "هر چند برخی افراد سعی کردند به او در رابطه با پرونده فساد مالی تهمت بزنند، امّا مدارک و شواهد  ارایه شده در دادگاه حقیقت را روشن کرد و بی گناهی او ثابت شد",
+    englishContext: "Although some individuals tried to accuse him of financial corruption, the evidence presented in court clarified the truth and proved his innocence",
+    audio: "17.wav",
+    multipleChoice: [
+      {
+        question: "What happened after he was accused?",
+        options: [
+          { answer: "He was convicted", correct: false },
+          { answer: "The court ignored his evidence", correct: false },
+          { answer: "Evidence proved his innocence", correct: true }
+        ]
+      }
+    ]
+  },
+  {
+    word: "ادعا کردن",
+    correct: "to claim",
+    distractors: ["to pray", "to state"],
+    farsiContext: "شرکت فناوری ادعا کرد که محصول جدیدش می‌تواند بهره‌وری انرژی را تا پنجاه درصد در کارگاه های تولیدی افزایش دهد و هزینه تولید را به طور چشمگیری کاهش دهد",
+    englishContext: "A technology company claimed that its new product can increase energy efficiency in production workshops by up to 50% and significantly reduce production costs",
+    audio: "18.wav",
+    multipleChoice: [
+      {
+        question: "What did the technology company claim?",
+        options: [
+          { answer: "Increase energy efficiency and reduce production costs", correct: true },
+          { answer: "Enhance energy efficiency and reduce the power consumption", correct: false },
+          { answer: "Increase the production line significantly", correct: false }
+        ]
+      }
+    ]
+  },
+  {
+    word: "مُستَقَر بودن",
+    correct: "to be deployed",
+    distractors: ["to locate", "to allocate"],
+    farsiContext: "فرماندهی مرکزی ارتش آمریکا تاًکید کرد که ناوهواپیمابر ''آیزنهاور'' در خلیج فارس مستقر شده تا در صورت وقوع جنگ، امنیت آبراه تجاری را تاًمین کند",
+    englishContext: "The U.S. Central Command emphasized that the aircraft carrier “Eisenhower” has been stationed in the Persian Gulf to ensure the security of commercial waterways in the event of war",
+    audio: "19.wav",
+    multipleChoice: [
+      {
+        question: "Why was the aircraft carrier deployed in the Persian Gulf?",
+        options: [
+          { answer: "To attack nearby countries", correct: false },
+          { answer: "To ensure security of commercial waterways", correct: true },
+          { answer: "To back up an attack against Iran", correct: false }
+        ]
+      }
+    ]
+  },
+  {
+    word: "ممنوع کردن",
+    correct: "to forbid",
+    distractors: ["to be famous", "to remove obstacles"],
+    farsiContext: "دولت، پس از بررسی گزارش‌های پزشکی و مطالعات مربوط به سوءمصرف دارو، تصمیم گرفت فروش برخی داروها را بدون نسخهٔ پزشک ممنوع کند",
+    englishContext: "After reviewing medical reports and studies on drug abuse, the government decided to prohibit the sale of certain medications without a prescription",
+    audio: "20.wav",
+    multipleChoice: [
+      {
+        question: "What did the government decide regarding certain medications?",
+        options: [
+          { answer: "Prohibit sale without prescription", correct: true },
+          { answer: "Allow sale over the counter medicine", correct: false },
+          { answer: "Lift previous restrictions on over the counter sales", correct: false }
+        ]
+      }
+    ]
+  },
+  {
+    word: "مُوضِع / مَواضِع",
+    correct: "position(s)",
+    distractors: ["store", "condition"],
+    farsiContext: "گرچه دولت ایران مواضع خود را صراحتاً بیان کرده و حاضر نیست برنامه هسته ای اش را متوقف کند، اما هم‌زمان آمادهٔ مذاکره و گفت‌ وگوهای دیپلماتیک برای کاهش تنش‌ها است",
+    englishContext: "Although the Iranian government has clearly stated its positions and is unwilling to halt its nuclear program, it is simultaneously ready for negotiations and diplomatic talks to reduce regional tensions",
+    audio: "21.wav",
+    multipleChoice: [
+      {
+        question: "What is true about Iran's positions?",
+        options: [
+          { answer: "They are unwilling to halt their nuclear program but open to negotiations", correct: true },
+          { answer: "They are willing to halt the nuclear program if sanctions are lifted", correct: false },
+          { answer: "They reject both halting the nuclear program and diplomatic talks", correct: false }
+        ]
+      }
+    ]
+  },
+  {
+    word: "میانبُرد",
+    correct: "mid-range",
+    distractors: ["long-range", "short-range"],
+    farsiContext: "موشک‌های میان‌بُرد جدید، به دلیل فناوری پیشرفته هدایت و کنترل، توانایی هدف‌گیری دقیق در فاصله‌های چند صد کیلومتری را دارند و نقش مهمی در افزایش قدرت دفاعی کشور ایفا می کنند",
+    englishContext: "The new medium-range missiles, due to their advanced guidance and control technology, are capable of accurately targeting at distances of several hundred kilometers and play an important role in increasing the country’s defensive power",
+    audio: "22.wav",
+    multipleChoice: [
+      {
+        question: "What is notable about the new medium-range missiles?",
+        options: [
+          { answer: "They are focused on offense and designed for attacking cities", correct: false },
+          { answer: "They are mainly experimental and not intended for real defense", correct: false },
+          { answer: "They enhance the country’s defensive power with precise targeting", correct: true },
+        ]
+      }
+    ]
+  },
+  {
+    word: "نابود کردن",
+    correct: "to annihilate",
+    distractors: ["to destroy partially", "to damage slightly"],
+    farsiContext: "این زلزله ویرانگر، در مقیاس هفت و هشت دهم ریشتر، نه تنها بسیاری از روستاهای کوچک را به طور کامل نابود کرد، بلکه باعث کشته شدن و بی خانمان شدن بسیاری از مردم شد",
+    englishContext: "This devastating earthquake, measuring 7.8 on the Richter scale, not only completely destroyed many small villages but also caused deaths and left many people homeless",
+    audio: "23.wav",
+    multipleChoice: [
+      {
+        question: "What impact did the earthquake have?",
+        options: [
+          { answer: "It completely destroyed many villages and caused deaths and homelessness", correct: true },
+          { answer: "It slightly damaged some villages without casualties", correct: false },
+          { answer: "It caused only minor destruction in urban areas", correct: false }
+        ]
+      }
+    ]
+  },
+  {
+    word: "نَقض کردن",
+    correct: "to violate",
+    distractors: ["to disobey", "to reject"],
+    farsiContext: "اگرچه دولت ایران تأکید می‌کند که حقوق شهروندان را رعایت می‌کند، امّا شواهد متعدد نشان می‌دهد که نقض حقوق بشر در کشور همچنان رخ می‌دهد",
+    englishContext: "Although the Iranian government emphasizes that it respects citizens’ rights, multiple pieces of evidence indicate that human rights violations continue to occur in the country",
+    audio: "24.wav",
+    multipleChoice: [
+      {
+        question: "What does the evidence suggest about human rights in Iran?",
+        options: [
+          { answer: "All citizens' rights are fully respected", correct: false },
+          { answer: "Human rights violations continue despite government claims", correct: true },
+          { answer: "The government strictly enforces human rights", correct: false }
+        ]
+      }
+    ]
+  }
+
+  ];
+
+let currentIndex = 0;
+let currentChances = 0;
+let answeredCorrectly = false;
+
+const vocabWordElem = document.getElementById("vocab-word");
+const answersElem = document.getElementById("answers");
+const farsiContextElem = document.getElementById("farsi-context");
+const englishContextElem = document.getElementById("english-context");
+const audioPlayer = document.getElementById("audio-player");
+const backBtn = document.getElementById("back-btn");
+const nextBtn = document.getElementById("next-btn");
+const progressText = document.getElementById("progress-text");
+const revealBtn = document.getElementById("reveal-btn");
+const revealIndicator = document.getElementById("reveal-indicator");
+const audioMCSection = document.getElementById("audio-mc-section");
+
+function shuffleArray(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function loadWord(index) {
+  const vocab = vocabData[index];
+  currentChances = 0;
+  answeredCorrectly = false;
+
+  vocabWordElem.textContent = vocab.word;
+
+  let options = [
+    { text: vocab.correct, isCorrect: true },
+    { text: vocab.distractors[0], isCorrect: false },
+    { text: vocab.distractors[1], isCorrect: false },
+  ];
+  options = shuffleArray(options);
+
+  answersElem.innerHTML = "";
+  const colors = ["color-blue", "color-orange", "color-purple"];
+  options.forEach((option, idx) => {
+    const div = document.createElement("div");
+    div.className = `answer-box ${colors[idx]}`;
+    div.textContent = option.text;
+    div.dataset.isCorrect = option.isCorrect;
+
+    const feedbackSpan = document.createElement("span");
+    feedbackSpan.className = "feedback";
+    div.appendChild(feedbackSpan);
+
+    div.addEventListener("click", () => {
+      if (answeredCorrectly) return;
+      if (div.classList.contains("disabled")) return;
+
+      currentChances++;
+
+      if (option.isCorrect) {
+        feedbackSpan.textContent = "✅";
+        answeredCorrectly = true;
+        disableAllExcept(div);
+        if (vocab.multipleChoice) showAudioMC(vocab.multipleChoice[0]);
+      } else {
+        feedbackSpan.textContent = "❌";
+        if (currentChances >= 2) {
+          showCorrectAnswer();
+          disableAllExcept(null);
+          if (vocab.multipleChoice) showAudioMC(vocab.multipleChoice[0]);
+        } else {
+          div.classList.add("disabled");
+        }
+      }
+    });
+
+    answersElem.appendChild(div);
+  });
+
+  farsiContextElem.textContent = vocab.farsiContext;
+  farsiContextElem.classList.remove("context-clear");
+  englishContextElem.textContent = "";
+  revealBtn.disabled = true;
+  revealBtn.classList.remove("active");
+  revealIndicator.style.display = "none";
+
+  audioPlayer.src = vocab.audio;
+  audioPlayer.load();
+
+  progressText.textContent = `Vocabulary ${index + 1} of ${vocabData.length}`;
+  backBtn.disabled = index === 0;
+  nextBtn.disabled = index === vocabData.length - 1;
+
+  audioMCSection.style.display = "none";
+}
+
+function disableAllExcept(exceptDiv) {
+  const answerBoxes = answersElem.querySelectorAll(".answer-box");
+  answerBoxes.forEach(box => { if (box !== exceptDiv) box.classList.add("disabled"); });
+}
+
+function showCorrectAnswer() {
+  const answerBoxes = answersElem.querySelectorAll(".answer-box");
+  answerBoxes.forEach(box => { if (box.dataset.isCorrect === "true") box.querySelector(".feedback").textContent = "✅"; });
+}
+
+function showAudioMC(mcData) {
+  if (!mcData) return;
+  audioMCSection.style.display = "block";
+  audioMCSection.innerHTML = "";
+
+  const questionElem = document.createElement("p");
+  questionElem.textContent = mcData.question;
+  audioMCSection.appendChild(questionElem);
+
+  mcData.options.forEach((opt, idx) => {
+    const div = document.createElement("div");
+    const colors = ["color-blue", "color-orange", "color-purple"];
+    div.className = `answer-box ${colors[idx]}`;
+    div.dataset.correct = opt.correct;
+    div.textContent = opt.answer;
+
+    const feedbackSpan = document.createElement("span");
+    feedbackSpan.className = "feedback";
+    div.appendChild(feedbackSpan);
+
+    div.addEventListener("click", () => {
+      if (div.classList.contains("disabled")) return;
+
+      if (opt.correct) {
+        feedbackSpan.textContent = "✅";
+        revealBtn.disabled = false;
+        revealBtn.classList.add("active");
+        revealIndicator.style.display = "block";
+        disableAllAudioExcept(div);
+      } else {
+        feedbackSpan.textContent = "❌";
+        div.classList.add("disabled");
+        const remaining = audioMCSection.querySelectorAll(".answer-box:not(.disabled)");
+        if (remaining.length === 1) {
+          remaining[0].querySelector(".feedback").textContent = "✅";
+          revealBtn.disabled = false;
+          revealBtn.classList.add("active");
+          revealIndicator.style.display = "block";
+          disableAllAudioExcept(remaining[0]);
+        }
+      }
+    });
+
+    audioMCSection.appendChild(div);
+  });
+}
+
+function disableAllAudioExcept(exceptDiv) {
+  const answerBoxes = audioMCSection.querySelectorAll(".answer-box");
+  answerBoxes.forEach(box => { if (box !== exceptDiv) box.classList.add("disabled"); });
+}
+
+revealBtn.addEventListener("click", () => {
+  farsiContextElem.classList.add("context-clear");
+  englishContextElem.textContent = vocabData[currentIndex].englishContext;
+  revealBtn.disabled = true;
+  revealBtn.classList.remove("active");
+  revealIndicator.style.display = "none";
+});
+
+backBtn.addEventListener("click", () => {
+  if (currentIndex > 0) { currentIndex--; loadWord(currentIndex); }
+});
+
+nextBtn.addEventListener("click", () => {
+  if (currentIndex < vocabData.length - 1) { currentIndex++; loadWord(currentIndex); }
+});
+
+loadWord(currentIndex);
+</script>
+</body>
+</html>
